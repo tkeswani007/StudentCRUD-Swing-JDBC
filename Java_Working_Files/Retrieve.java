@@ -1,0 +1,55 @@
+import javax.swing.*;
+import java.awt.event.*;
+import java.awt.*;
+import java.sql.*;
+
+public class Insert{
+    public void insert(){
+        JFrame f = new JFrame("Insert a Student");
+        f.setSize(450,300);
+        f.setLayout(null);
+        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JLabel l1 = new JLabel("Enter ID to retrieve:");
+        l1.setBounds(50, 30, 80, 30);
+        JTextField t1 = new JTextField();
+        t1.setBounds(150, 30, 150, 30);
+
+        JButton b = new JButton("Search");
+        b.setBounds(150,80,100,30);
+
+        JLabel result = new JLabel("");
+        result.setBounds(50,140,370,40);
+
+        b.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e){
+                try{
+                    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/bca_db", "root", "");
+                    PreparedStatement st = con.prepareStatement("select * from students where id = ?");
+
+                    ps.setString(1, t1.getText());
+                    ResultSet rs = ps.executeQuery();
+
+                    if(rs.next()){
+                        result.setText("ID:" + rs.getString("id") +
+                        "Name:" + rs.getString("name") +
+                        " | Course: " + rs.getString("course") +
+                        " | City: " + rs.getString("city"));
+                    }
+                    else{
+                        result.setText("Record not found!");
+                    }
+                    con.close();
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(f, "Error: " + e.getMessage());
+                }
+            }
+        });
+        f.add(l1);
+        f.add(t1);
+        f.add(b);
+        f.add(result);
+        f.setVisible(true);
+    }
+}
