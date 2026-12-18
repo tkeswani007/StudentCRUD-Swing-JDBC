@@ -32,5 +32,36 @@ public class Insert{
 
         JButton b = new JButton("Click to Insert");
         b.setBounds(150,240,100,30);
+
+        b.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e){
+                try{
+                    Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/bca_db", "root", "");
+                    PreparedStatement ps = con.prepareStatement("insert into students values (?,?,?,?)");
+                    ps.setString(1, t1.getText());
+                    ps.setString(2, t2.getText());
+                    ps.setString(3, t3.getText());
+                    ps.setString(4, t4.getText());
+
+                    ps.executeQuery();
+                    JOptionPane.showMessageDialog(f, "Record Inserted!");
+                    con.close();
+                }
+                catch(Exception e){
+                    JOptionPane.showMessageDialog(f, "Error: " + e.getMessage());
+                }
+            }
+        });
+        f.add(l1);
+        f.add(t1);
+        f.add(l2);
+        f.add(t2);
+        f.add(l3);
+        f.add(t3);
+        f.add(l4);
+        f.add(t4);
+        f.add(b);
+        f.setVisible(true);
+
     }
 }
