@@ -175,4 +175,4 @@ Enter Your Choice:
 
 ## License
 
-This project is open-source and available for educational and personal use. 
+This project is open-source and available for educational and personal use.
