@@ -1,7 +1,6 @@
 package Java_Working_Files;
 import javax.swing.*;
 import java.awt.event.*;
-import java.awt.*;
 import java.sql.*;
 
 public class Retrieve {
@@ -9,7 +8,7 @@ public class Retrieve {
         JFrame f = new JFrame("Retrieve a Student Record");
         f.setSize(450, 300);
         f.setLayout(null);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JLabel l1 = new JLabel("Enter ID to retrieve:");
         l1.setBounds(50, 30, 130, 30);

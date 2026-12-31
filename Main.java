@@ -1,43 +1,42 @@
-import java.util.Scanner;
+import javax.swing.*;
 import Java_Working_Files.*;
 
-public class Main {
+public class Main{
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        int choice;
+        JFrame frame = new JFrame("Student Management System");
+        frame.setSize(400, 380);
+        frame.setLayout(null);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-        do {
-            System.out.println("\n\n====== Student Management System ======");
-            System.out.println("1. Insert Student");
-            System.out.println("2. Retrieve Student");
-            System.out.println("3. Update Student");
-            System.out.println("4. Delete Student");
-            System.out.println("5. Exit\n");
-            System.out.print("Enter Your Choice: ");
+        JLabel title = new JLabel("Main Menu");
+        title.setBounds(20, 20, 200, 20);
+        frame.add(title);
 
-            choice = sc.nextInt();
+        JButton insertBtn = new JButton("1. Insert");
+        insertBtn.setBounds(20, 70, 200, 40);
+        frame.add(insertBtn);
 
-            switch (choice) {
-                case 1:
-                    Insert.insert();
-                    break;
-                case 2:
-                    Retrieve.retrieve();
-                    break;
-                case 3:
-                    Update.update();
-                    break;
-                case 4:
-                    Delete.delete();
-                    break;
-                case 5:
-                    System.out.println("Exiting...");
-                    break;
-                default:
-                    System.out.println("Invalid choice!");
-            }
-        } while (choice != 5);
+        JButton retrieveBtn = new JButton("2. Retrieve");
+        retrieveBtn.setBounds(20, 120, 200, 40);
+        frame.add(retrieveBtn);
 
-        sc.close();
+        JButton updateBtn = new JButton("3. Update");
+        updateBtn.setBounds(20, 170, 200, 40);
+        frame.add(updateBtn);
+
+        JButton deleteBtn = new JButton("4. Delete");
+        deleteBtn.setBounds(20, 220, 200, 40);
+        frame.add(deleteBtn);
+
+        JButton exitBtn = new JButton("5. Exit");
+        exitBtn.setBounds(20, 270, 200, 40);
+        frame.add(exitBtn);
+
+        insertBtn.addActionListener(e->Insert.insert());
+        retrieveBtn.addActionListener(e->Retrieve.retrieve());
+        updateBtn.addActionListener(e->Update.update());
+        deleteBtn.addActionListener(e->Delete.delete());
+        exitBtn.addActionListener(e->System.exit(0));
+        frame.setVisible(true);
     }
 }

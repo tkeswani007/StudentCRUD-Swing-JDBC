@@ -1,7 +1,6 @@
 package Java_Working_Files;
 import javax.swing.*;
 import java.awt.event.*;
-import java.awt.*;
 import java.sql.*;
 
 public class Insert {
@@ -9,7 +8,7 @@ public class Insert {
         JFrame f = new JFrame("Insert a Student Record");
         f.setSize(400, 350);
         f.setLayout(null);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JLabel l1 = new JLabel("ID:");
         JLabel l2 = new JLabel("Name:");
@@ -20,7 +19,7 @@ public class Insert {
         l2.setBounds(50, 80, 80, 30);
         l3.setBounds(50, 130, 80, 30);
         l4.setBounds(50, 180, 80, 30);
-        
+
         JTextField t1 = new JTextField();
         JTextField t2 = new JTextField();
         JTextField t3 = new JTextField();

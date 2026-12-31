@@ -1,7 +1,6 @@
 package Java_Working_Files;
 import javax.swing.*;
 import java.awt.event.*;
-import java.awt.*;
 import java.sql.*;
 
 public class Delete {
@@ -9,7 +8,7 @@ public class Delete {
         JFrame f = new JFrame("Delete a Student Record");
         f.setSize(400, 220);
         f.setLayout(null);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JLabel l1 = new JLabel("Enter ID to delete:");
         l1.setBounds(50, 40, 120, 30);
@@ -30,7 +29,7 @@ public class Delete {
                         con.close();
                         return;
                     }
-                    PreparedStatement ps = con.prepareStatement("DELETE FROM students WHERE id = ?");
+                    PreparedStatement ps = con.prepareStatement("delete from students where id = ?");
                     ps.setString(1, id);
 
                     int rows = ps.executeUpdate();

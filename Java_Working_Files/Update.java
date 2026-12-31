@@ -1,7 +1,6 @@
 package Java_Working_Files;
 import javax.swing.*;
 import java.awt.event.*;
-import java.awt.*;
 import java.sql.*;
 
 public class Update {
@@ -9,7 +8,7 @@ public class Update {
         JFrame f = new JFrame("Update a Student Record");
         f.setSize(400, 350);
         f.setLayout(null);
-        f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        f.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
         JLabel l1 = new JLabel("Enter ID to target:");
         l1.setBounds(50, 30, 120, 30);
@@ -50,21 +49,18 @@ public class Update {
                         ps.setString(2, id);
                         rows = ps.executeUpdate();
                     }
-
                     if (!course.isEmpty()) {
                         PreparedStatement ps = con.prepareStatement("update students set course = ? where id = ?");
                         ps.setString(1, course);
                         ps.setString(2, id);
                         rows = ps.executeUpdate();
                     }
-
                     if (!city.isEmpty()) {
                         PreparedStatement ps = con.prepareStatement("update students set city = ? where id = ?");
                         ps.setString(1, city);
                         ps.setString(2, id);
                         rows = ps.executeUpdate();
                     }
-
                     if (rows > 0) {
                         JOptionPane.showMessageDialog(f, "Record Updated!");
                     } else {
